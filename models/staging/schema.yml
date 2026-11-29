@@ -1,0 +1,9 @@
+﻿version: 2
+
+sources:
+  - name: raw_airbnb
+    database: jaffle_shop
+    schema: raw_airbnb
+    tables:
+      - name: raw_listings
+      - name: raw_reviews

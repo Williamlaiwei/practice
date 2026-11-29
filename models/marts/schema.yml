@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: dim_listings
+    columns:
+      - name: listing_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_hosts
+    columns:
+      - name: host_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_reviews
+    columns:
+      - name: review_id
+        tests:
+          - unique
+          - not_null
+      - name: listing_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_listings')
+                field: listing_id
+
+  - name: agg_neighbourhood_pricing
+    columns:
+      - name: neighbourhood
+        tests:
+          - unique
+          - not_null
